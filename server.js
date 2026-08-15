@@ -189,8 +189,9 @@ app.get("/v1/models", (_req, res) => {
   res.json({ object: "list", data });
 });
 
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public/index.html")));
-
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, "public/index.html"));
+});
 app.listen(PORT, () => {
   addLog(`AIClient2API backend listening on :${PORT}`, "success");
   console.log(`AIClient2API running at http://localhost:${PORT}`);
