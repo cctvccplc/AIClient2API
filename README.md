@@ -1,127 +1,70 @@
-AIClient2API — GitHub Ready Full-Stack Starter
-Self-hosted AI gateway starter with a web control panel and an OpenAI-compatible API endpoint.
+# 🚀 AIClient2API (A2) https://aiclient2api-to7s.onrender.com
 
-⚠️ Important Disclaimer
-This repository is a generic gateway starter. It does not automatically implement private/proprietary OAuth, TLS fingerprinting, account automation, or provider-specific bypass mechanisms for Gemini, Claude, Grok, Kiro, etc. Please use each provider strictly according to its official API documentation and Terms of Service.
+**AIClient2API** হলো একটি শক্তিশালী এবং স্বয়ংসম্পূর্ণ (Self-hosted) AI Gateway যা আপনার বিভিন্ন AI সার্ভিসকে একটি সাধারণ **OpenAI-compatible API** এন্ডপয়েন্টে রূপান্তরিত করে। এর মাধ্যমে আপনি সহজেই মডেল রাউটিং, প্রোভাইডার পুল ম্যানেজমেন্ট এবং রিয়েল-টাইম লগ মনিটরিং করতে পারবেন।
 
-✨ Features
-Responsive management dashboard
+---
 
-Provider pool management
+## ✨ প্রধান বৈশিষ্ট্যসমূহ (Features)
+*   **Unified API:** OpenAI-compatible API (`/v1/chat/completions`) ব্যবহার করে যেকোনো অ্যাপে ইন্টিগ্রেট করা যায়।
+*   **ড্যাশবোর্ড:** একটি সুন্দর এবং রেসপন্সিভ ওয়েব কন্ট্রোল প্যানেল।
+*   **মডেল রাউটিং:** আপনার প্রয়োজন অনুযায়ী মডেল এবং প্রোভাইডার সিলেক্ট করার সুবিধা।
+*   **প্রোভাইডার পুল:** একাধিক প্রোভাইডার ম্যানেজ করা এবং অটোমেটিক ফেইলওভার সুবিধা।
+*   **Docker Ready:** খুব সহজেই Docker বা Docker Compose এর মাধ্যমে ডেপ্লয় করা যায়।
+*   **নিরাপদ:** সিকিউর কনফিগারেশন এবং `.gitignore` এর মাধ্যমে ক্রিডেনশিয়ালস সুরক্ষিত রাখা হয়।
 
-Model routing UI
+---
 
-OpenAI-compatible POST /v1/chat/completions
-
-OpenAI-compatible GET /v1/models
-
-Demo provider for local testing
-
-Generic OpenAI-compatible upstream proxy
-
-Health endpoint & request logs
-
-Docker & Docker Compose support
-
-Pre-configured .gitignore to keep credentials out of Git
-
-Runtime config.json generated locally (ignored by Git)
-
-🚀 Getting Started
-1. GitHub Setup
-Create a repository named AIClient2API on GitHub, then run the following commands in your terminal:
-
-Bash
-git clone https://github.com/YOUR_USERNAME/AIClient2API.git
-cd AIClient2API
-# Copy the project files into this cloned repository directory
-git add .
-git commit -m "Initial GitHub-ready AIClient2API gateway"
-git branch -M main
-git push -u origin main
-2. Local Setup
-Requires Node.js 20+
-
-Bash
-npm install
-npm start
-Dashboard URL: http://localhost:3000
-
-3. Demo API Testing
-Test the models endpoint:
-
-Bash
-curl http://localhost:3000/v1/models
-Test chat completion with the demo model:
-
-Bash
-curl http://localhost:3000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "demo",
-    "messages": [
-      {"role": "user", "content": "Hello from GitHub"}
-    ]
-  }'
-⚙️ Configuring a Real OpenAI-Compatible Provider
-The first time you start the server, it automatically generates a local config.json file from config.example.json.
-
-Edit your local config.json:
-
-JSON
-{
-  "defaultModel": "my-model",
-  "providers": {
-    "my-provider": {
-      "enabled": true,
-      "baseUrl": "https://your-provider.example",
-      "apiKey": "YOUR_API_KEY",
-      "models": ["my-model"]
-    }
-  },
-  "routes": {
-    "my-model": "my-provider"
-  }
-}
-Restart your server:
-
-Bash
-npm start
-🔒 Security Best Practices
-Never commit real API keys to version control.
-
-The repository automatically ignores:
-
-.env
-
-config.json
-
-credentials/
-
-secrets/
-
-*.pem
-
-*.key
-
-For production deployments, prefer using environment variables or a secure secret manager instead of configuration files.
-
-🐳 Docker Deployment
-To run the application using Docker Compose:
-
-Bash
-docker compose up -d --build
-Dashboard URL: http://localhost:3000
-
-📐 API Architecture
-Plaintext
+## 🛠 আর্কিটেকচার (Architecture)
+```text
 Client / App
      │
      │  OpenAI-compatible API
      ▼
-AIClient2API
+AIClient2API (Gateway)
      ├──► Model Router
      ├──► Provider Pool
      └──► OpenAI-compatible upstream
-📝 License
-The original AIClient2API project described by the supplied README uses GPL v3. Review this starter's exact licensing terms before publishing it as a derivative work. Ensure you add the appropriate LICENSE file and required attributions for the source project you are using.
+🚀 কুইক স্টার্ট (Quick Start)
+১. লোকাল সেটআপ
+প্রথমে রিপোজিটরি ক্লোন করুন এবং ডিপেন্ডেন্সি ইন্সটল করুন:
+
+Bash
+git clone [https://github.com/YOUR_USERNAME/AIClient2API.git](https://github.com/YOUR_USERNAME/AIClient2API.git)
+cd AIClient2API
+npm install
+npm start
+আপনার ব্রাউজারে http://localhost:3000 ওপেন করুন।
+
+২. Docker ডেপ্লয়মেন্ট
+সহজেই ডকার ব্যবহার করে রান করুন:
+
+Bash
+docker compose up -d --build
+⚙️ কনফিগারেশন
+সার্ভার প্রথমবার রান করার পর একটি config.json ফাইল তৈরি হবে। সেটি এডিট করে আপনার এপিআই কি (API Key) এবং প্রোভাইডার কনফিগার করুন:
+
+JSON
+{
+  "defaultModel": "your-model-name",
+  "providers": {
+    "your-provider": {
+      "enabled": true,
+      "baseUrl": "[https://api.example.com](https://api.example.com)",
+      "apiKey": "YOUR_SECRET_KEY"
+    }
+  }
+}
+⚠️ গুরুত্বপূর্ণ সতর্কতা (Disclaimer)
+এটি একটি Generic Gateway Starter। এটি কোনো ধরনের প্রোভাইডার-স্পেসিফিক বাইপাস বা বেআইনি কাজের জন্য নয়।
+
+যেকোনো প্রোভাইডার ব্যবহার করার সময় তাদের Terms of Service এবং Privacy Policy মেনে চলুন।
+
+কখনোই config.json বা এপিআই কি গিটহাবে পুশ করবেন না।
+
+📜 লাইসেন্স
+এই প্রকল্পটি GNU GPL v3 লাইসেন্সের অধীনে। ব্যবহারের আগে লাইসেন্স ফাইলটি পড়ে নিন।
+
+🌟 সাপোর্ট করুন
+এই প্রজেক্টটি ভালো লাগলে একটি Star ⭐ দিন! কোনো সমস্যা হলে Issues ট্যাবে জানান।
+
+Built with ❤️ for the AI Community.
