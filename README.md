@@ -1,3 +1,22 @@
+╭━━━╮          ╭━━━╮          ╭━━━╮
+       ┃ 🚀 ┃          ┃ ✨ ┃          ┃ 💫 ┃
+       ╰━━━╯          ╰━━━╯          ╰━━━╯
+          \             │             /
+           \            │            /
+            ▼           ▼           ▼
+        ⚡ [ AIClient2API Gateway Running ] ⚡
+         -----------------------------------
+         🌐 Live URL: aiclient2api-to7s.onrender.com
+         🚀 Status: Online & Ready!
+
+
+
+
+
+
+
+
+
 # AIClient2API — GitHub Ready Full-Stack Starter
 
 A self-hosted AI gateway starter with a web control panel and an OpenAI-compatible API endpoint.
