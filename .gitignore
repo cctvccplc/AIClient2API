@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime configuration / credentials
+config.json
+configs/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+credentials/
+secrets/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local runtime
+npm-debug.log*

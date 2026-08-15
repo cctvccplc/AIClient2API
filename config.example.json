@@ -1,0 +1,16 @@
+{
+  "defaultModel": "demo",
+  "providers": {
+    "demo": {
+      "enabled": true,
+      "baseUrl": "",
+      "apiKey": "",
+      "models": [
+        "demo"
+      ]
+    }
+  },
+  "routes": {
+    "demo": "demo"
+  }
+}

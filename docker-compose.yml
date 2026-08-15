@@ -1,0 +1,12 @@
+services:
+  aiclient2api:
+    build: .
+    container_name: aiclient2api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config.json:/app/config.json
+    environment:
+      PORT: 3000
+      ADMIN_PASSWORD: change-me
